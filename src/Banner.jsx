@@ -1,3 +1,4 @@
+import { NavLink } from "react-router-dom";
 
 const Banner = () => {
     return (
@@ -11,7 +12,7 @@ const Banner = () => {
           <div className="max-w-md">
             <h1 className="mb-5 text-5xl font-bold">Welcome to Movie Portal</h1>
             <p className="m-5 font-semibold">Discover, explore, and save your favorite movies all in one place. Your ultimate destination for movie enthusiasts!</p>
-            <button className="btn btn-primary">All Movies</button>
+            <NavLink to='/allMovie'><button className="btn btn-primary">All Movies</button></NavLink>
           </div>
         </div>
       </div>
