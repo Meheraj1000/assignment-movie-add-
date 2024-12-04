@@ -1,0 +1,31 @@
+
+
+const MovieCard = ({movie}) => {
+    return (
+        <div className="card bg-base-100  shadow-xl">
+  <figure className="px-10 pt-10">
+  <img
+                src={movie.movie}
+                alt={movie.title}
+                className="h-36 object-cover w-full"
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = 'https://via.placeholder.com/300x400?text=No+Image';
+                }}
+              />
+  </figure>
+  <div className="card-body items-center text-center">
+    <h2 className="card-title">{movie.title}</h2>
+    <p><strong>Genre:</strong> {movie.genre}</p>
+              <p><strong>Duration:</strong> {movie.duration} minutes</p>
+              <p><strong>Release Year:</strong> {movie.year}</p>
+              <p><strong>Rating:</strong> {movie.rating}/5</p>
+    <div className="card-actions">
+      <button className="btn btn-primary">See Details</button>
+    </div>
+  </div>
+</div>
+    );
+};
+
+export default MovieCard;
