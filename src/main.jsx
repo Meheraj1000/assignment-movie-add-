@@ -11,6 +11,7 @@ import Home from './Home.jsx';
 import AllMovie from './AllMovie.jsx';
 import AddMovie from './AddMovie.jsx';
 import FavoritesMovie from './FavoritesMovie.jsx';
+import MovieDetails from './MovieDetails.jsx';
 
 
 const router = createBrowserRouter([
@@ -22,10 +23,15 @@ const router = createBrowserRouter([
   {
     path: "/allMovie",
     element:<AllMovie></AllMovie>,
+    loader:()=>fetch('http://localhost:5000/movies')
   },
   {
     path: "/addMovie",
     element:<AddMovie></AddMovie>,
+  },
+  {
+    path: "/movies/:id",
+    element:<MovieDetails></MovieDetails>,
   },
   {
     path: "/favoritesMovie",
