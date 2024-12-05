@@ -32,6 +32,7 @@ const router = createBrowserRouter([
   {
     path: "/movies/:id",
     element:<MovieDetails></MovieDetails>,
+    loader:({params})=>fetch(`http://localhost:5000/movies/${params.id}`)
   },
   {
     path: "/favoritesMovie",
