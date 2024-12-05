@@ -23,7 +23,7 @@ const Home = () => {
                 <h1 className='pt-5 text-2xl'>WATCH MOVIES</h1>
                 <div className='grid md:grid-cols-3 gap-4'>
                     {
-                        data.map(movie=><MovieCard key={movie._id}  movie={movie}></MovieCard>)
+                        data.map(movie=><MovieCard key={movie._id}  movie={movie}></MovieCard>).slice(0,6)
                     }
                 </div>
             </main>

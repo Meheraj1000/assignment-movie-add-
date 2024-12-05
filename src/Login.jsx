@@ -78,7 +78,7 @@ const Login = () => {
                     <div className="mt-4 text-center">
                         <p>
                             Don't have an account?{" "}
-                           <NavLink to=''> <a  className="link link-primary">
+                           <NavLink to='/regist'> <a  className="link link-primary">
                                 Register here
                             </a></NavLink>
                         </p>

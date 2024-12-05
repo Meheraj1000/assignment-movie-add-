@@ -1,6 +1,9 @@
+import { useContext } from "react";
 import { NavLink } from "react-router-dom";
+import { authContex } from "./AuthProvider";
 
-const Header = ({ user,handelLogout}) => {
+const Header = () => {
+    const {user,handeLogout}=useContext(authContex)
     return (
         <div className="navbar bg-[#35374B]">
             <div className="navbar-start">
@@ -43,7 +46,7 @@ const Header = ({ user,handelLogout}) => {
             {user?.email ? (
                     <div className="flex justify-center items-center gap-3">
                         <div><img className="w-7 h-7 rounded-full" src={user.photoURL} alt="" /></div>
-                        <button onClick={handelLogout} className="btn">LogOut</button>
+                        <button onClick={handeLogout} className="btn">LogOut</button>
                     </div>) :
                     (<NavLink to='/login'><button className="btn btn-sm">Login Now</button></NavLink>)}
                 

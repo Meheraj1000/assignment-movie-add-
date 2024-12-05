@@ -14,6 +14,7 @@ import FavoritesMovie from './FavoritesMovie.jsx';
 import MovieDetails from './MovieDetails.jsx';
 import Login from './Login.jsx';
 import AuthProvider from './AuthProvider.jsx';
+import Regist from './Regist.jsx';
 
 
 const router = createBrowserRouter([
@@ -43,6 +44,10 @@ const router = createBrowserRouter([
   {
     path: "/login",
     element:<Login></Login>,
+  },
+  {
+    path: "/regist",
+    element:<Regist></Regist>,
   },
 ]);
 
