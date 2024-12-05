@@ -40,7 +40,7 @@ const Header = () => {
                 </ul>
             </div>
             <div className="navbar-end">
-                <NavLink ><a className="btn">LOG IN</a></NavLink>
+                <NavLink to='/login' ><a className="btn">LOG IN</a></NavLink>
             </div>
         </div>
     );

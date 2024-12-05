@@ -12,6 +12,8 @@ import AllMovie from './AllMovie.jsx';
 import AddMovie from './AddMovie.jsx';
 import FavoritesMovie from './FavoritesMovie.jsx';
 import MovieDetails from './MovieDetails.jsx';
+import Login from './Login.jsx';
+import AuthProvider from './AuthProvider.jsx';
 
 
 const router = createBrowserRouter([
@@ -38,10 +40,14 @@ const router = createBrowserRouter([
     path: "/favoritesMovie",
     element:<FavoritesMovie></FavoritesMovie>,
   },
+  {
+    path: "/login",
+    element:<Login></Login>,
+  },
 ]);
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <AuthProvider routes={<RouterProvider router={router} />}> </AuthProvider>
   </StrictMode>,
 )
