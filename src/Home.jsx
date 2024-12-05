@@ -6,7 +6,7 @@ import MovieCard from './MovieCard';
 
 const Home = () => {
     const data=useLoaderData()
-    const{_id,movie,title,genre,minutes,year,rating,summary}=data;
+   // const{_id,movie,title,genre,minutes,year,rating,summary}=data;
 
     return (
         <div>

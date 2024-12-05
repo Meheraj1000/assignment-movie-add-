@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 
-const Header = () => {
+const Header = ({ user,handelLogout}) => {
     return (
         <div className="navbar bg-[#35374B]">
             <div className="navbar-start">
@@ -39,8 +39,14 @@ const Header = () => {
 
                 </ul>
             </div>
-            <div className="navbar-end">
-                <NavLink to='/login' ><a className="btn">LOG IN</a></NavLink>
+            <div className="navbar-end space-x-3">
+            {user?.email ? (
+                    <div className="flex justify-center items-center gap-3">
+                        <div><img className="w-7 h-7 rounded-full" src={user.photoURL} alt="" /></div>
+                        <button onClick={handelLogout} className="btn">LogOut</button>
+                    </div>) :
+                    (<NavLink to='/login'><button className="btn btn-sm">Login Now</button></NavLink>)}
+                
             </div>
         </div>
     );
