@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import { useAuth } from './AuthProvider';
 
 const MovieDetails = () => {
     const { id } = useParams();
     const [movie, setMovie] = useState(null);
     const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
+    const { user } = useAuth()
 
 
     useEffect(() => {
@@ -54,6 +56,38 @@ const MovieDetails = () => {
     if (!movie) {
         return <div>Movie not found!</div>;
     }
+    const handleAddToFavorites = () => {
+        if (!user) {
+            Swal.fire('Error', 'You must be logged in to add favorites.', 'error');
+            return;
+        }
+    
+        const favoriteMovie = {
+            userEmail: user.email,
+            movieId: movie._id,
+            title: movie.title,
+            poster: movie.movie, // Assuming `movie.movie` holds the poster URL
+            genre: movie.genre,
+            duration: movie.duration,
+            year: movie.year,
+            rating: movie.rating,
+        };
+    
+        fetch('http://localhost:5000/favorites', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(favoriteMovie),
+        })
+            .then((response) => response.json())
+            .then(() => {
+                Swal.fire('Success', 'Movie added to favorites!', 'success');
+            })
+            .catch((error) => {
+                console.error('Error adding favorite:', error);
+                Swal.fire('Error', 'Could not add movie to favorites.', 'error');
+            });
+    };
+    
 
     return (
         <div className="p-8 flex justify-around items-center">
@@ -72,7 +106,7 @@ const MovieDetails = () => {
                     <button className="btn btn-danger" onClick={handleDelete}>
                         Delete Movie
                     </button>
-                    <button className="btn btn-primary">
+                    <button onClick={handleAddToFavorites} className="btn btn-primary">
                         Add to Favorite
                     </button>
                 </div>

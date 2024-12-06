@@ -18,17 +18,20 @@ const MovieCard = ({ movie }) => {
             </figure>
             <div className="card-body items-center text-center">
                 <h2 className="card-title">{movie.title}</h2>
+                <div className="text-start flex flex-col justify-center gap-1">
                 <p><strong>Genre:</strong> {movie.genre}</p>
                 <p><strong>Duration:</strong> {movie.duration} minutes</p>
                 <p><strong>Release Year:</strong> {movie.year}</p>
                 <p><strong>Rating:</strong> {movie.rating}/5</p>
                 <div className="card-actions">
                     <button
-                        className="btn btn-primary"
+                        className="btn btn-primary mt-4"
                         onClick={() => navigate(`/movies/${movie._id}`)}>
                         See Details
                     </button>
                 </div>
+                </div>
+                
             </div>
         </div>
     );

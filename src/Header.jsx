@@ -28,7 +28,7 @@ const Header = () => {
                         <NavLink to='/'><li><a className=" font-semibold">Home</a></li></NavLink>
                         <NavLink to='/allMovie'><li><a className=" font-semibold">All Movies</a></li></NavLink>
                         <NavLink to='/addMovie'><li><a className=" font-semibold">Add Movie</a></li></NavLink>
-                        <NavLink to='/favoritesMovie'><li><a className=" font-semibold">Favorites Movie</a></li></NavLink>
+                        <NavLink to='/favorites'><li><a className=" font-semibold">Favorites Movie</a></li></NavLink>
                     </ul>
                 </div>
                 <a className="btn btn-ghost text-xl text-white">MOVIE PORTAL</a>
@@ -38,7 +38,7 @@ const Header = () => {
                     <NavLink to='/'><li><a className="text-white font-semibold">Home</a></li></NavLink>
                     <NavLink to='/allMovie'><li><a className="text-white font-semibold">All Movies</a></li></NavLink>
                     <NavLink to='/addMovie'><li><a className="text-white font-semibold">Add Movie</a></li></NavLink>
-                    <NavLink to='/favoritesMovie'><li><a className="text-white font-semibold">Favorites Movie</a></li></NavLink>
+                    <NavLink to='/favorites'><li><a className="text-white font-semibold">Favorites Movie</a></li></NavLink>
 
                 </ul>
             </div>

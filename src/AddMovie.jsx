@@ -21,7 +21,7 @@ const [rating, setRating] = useState(0);
             title: 'Error!',
             text: 'Movie Poster must be a valid URL.',
             icon: 'error',
-            //confirmButtonText: 'ok'
+            confirmButtonText: 'ok'
           })
       return;
     }
