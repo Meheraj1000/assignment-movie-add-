@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Header from './Header';
 import Swal from 'sweetalert2';
+import Footer from './Footer';
 
 const AddMovie = () => {
 const [rating, setRating] = useState(0);
@@ -11,7 +12,7 @@ const [rating, setRating] = useState(0);
     const movie = form.movie.value
     const title = form.title.value
     const genre = form.genre.value
-    const minutes = form.minutes.value
+    const minutes =form.minutes.value
     const rating=form.rating.value
     const year = form.year.value
     const summary = form.summary.value
@@ -165,6 +166,7 @@ const [rating, setRating] = useState(0);
                   <input
                     type="number"
                     name="minutes"
+                     min="60"
                     placeholder="Enter movie duration"
                     className="input input-bordered"
                   />
@@ -191,6 +193,7 @@ const [rating, setRating] = useState(0);
                   </label>
                   </div>
                   <input type="number" name='rating' required min="1" max="5" placeholder="Enter movie rating (1-5)" className="input input-bordered w-52" />
+                 
                 </div>
               </div>
               <label className="label">
@@ -210,7 +213,7 @@ const [rating, setRating] = useState(0);
           </div>
         </div>
       </div>
-
+<Footer></Footer>
         </>
     );
 };

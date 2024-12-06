@@ -12,7 +12,7 @@ const Regist = () => {
     const [passwordError, setPasswordError] = useState("");
     const navigate = useNavigate();
 
-    // Validate Password
+
     const validatePassword = (password) => {
         if (!/[A-Z]/.test(password)) {
             return "Password must have at least one uppercase letter.";
@@ -131,6 +131,7 @@ const Regist = () => {
                     </form>
                     <div className="card-body">
                         <button onClick={handleGoogleLogin} className="btn btn-secondary">
+                        <i className="fa-brands fa-google"></i>
                             Register with Google
                         </button>
                     </div>

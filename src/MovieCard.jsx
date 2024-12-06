@@ -4,7 +4,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 const MovieCard = ({ movie }) => {
     const navigate = useNavigate();
     return (
-        <div className="card bg-base-100  shadow-xl">
+        <div className="card shadow-xl my-4">
             <figure className="px-10 pt-10">
                 <img
                     src={movie.movie}
@@ -21,8 +21,10 @@ const MovieCard = ({ movie }) => {
                 <div className="text-start flex flex-col justify-center gap-1">
                 <p><strong>Genre:</strong> {movie.genre}</p>
                 <p><strong>Duration:</strong> {movie.duration} minutes</p>
-                <p><strong>Release Year:</strong> {movie.year}</p>
-                <p><strong>Rating:</strong> {movie.rating}/5</p>
+                <p><strong>Release Year:</strong> {movie.year}  </p>
+                
+                <p><strong>Rating:  <i className="fa-solid fa-star text-black"></i></strong> {movie.rating}/5 </p>
+               
                 <div className="card-actions">
                     <button
                         className="btn btn-primary mt-4"

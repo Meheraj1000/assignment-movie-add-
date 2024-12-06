@@ -3,10 +3,11 @@ import Header from './Header';
 import Banner from './Banner';
 import { Outlet, useLoaderData } from 'react-router-dom';
 import MovieCard from './MovieCard';
+import Footer from './Footer';
 
 const Home = () => {
     const data=useLoaderData()
-   // const{_id,movie,title,genre,minutes,year,rating,summary}=data;
+
 
     return (
         <div>
@@ -15,11 +16,11 @@ const Home = () => {
                     <Header></Header>
                 </section>
 
-                <section>
+                <section >
                     <Banner></Banner>
                 </section>
             </header>
-            <main>
+            <main >
                 <h1 className='pt-5 text-2xl'>WATCH MOVIES</h1>
                 <div className='grid md:grid-cols-3 gap-4'>
                     {
@@ -27,6 +28,9 @@ const Home = () => {
                     }
                 </div>
             </main>
+            <footer>
+                <Footer></Footer>
+            </footer>
 
 
 

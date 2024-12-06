@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { NavLink, useNavigate, useParams } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import { useAuth } from './AuthProvider';
 
@@ -66,7 +66,7 @@ const MovieDetails = () => {
             userEmail: user.email,
             movieId: movie._id,
             title: movie.title,
-            poster: movie.movie, // Assuming `movie.movie` holds the poster URL
+            poster: movie.movie,
             genre: movie.genre,
             duration: movie.duration,
             year: movie.year,
@@ -106,13 +106,13 @@ const MovieDetails = () => {
                     <button className="btn btn-danger" onClick={handleDelete}>
                         Delete Movie
                     </button>
-                    <button onClick={handleAddToFavorites} className="btn btn-primary">
+                   <NavLink to='/allMovie'> <button onClick={handleAddToFavorites} className="btn btn-primary">
                         Add to Favorite
-                    </button>
+                    </button></NavLink>
                 </div>
 
             </div>
-            <div className=" text-start space-y-4 gap-4">
+            <div className=" text-start space-y-4 space-x-3 gap-4">
                     <p><strong>Genre:</strong> {movie.genre}</p>
                     <p><strong>Duration:</strong> {movie.duration} minutes</p>
                     <p><strong>Release Year:</strong> {movie.year}</p>

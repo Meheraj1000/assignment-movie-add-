@@ -86,6 +86,7 @@ const Login = () => {
                 </form>
                 <div className="card-body">
                     <button onClick={handleGoogleLogin} className="btn btn-secondary">
+                    <i className="fa-brands fa-google"></i>
                         Login with Google
                     </button>
                 </div>
