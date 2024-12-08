@@ -90,7 +90,7 @@ const [rating, setRating] = useState(0);
     
     const movieData={movie:movie,title:title,genre:genre,minutes:minutes,year:year,rating:rating,summary:summary};
     
-    fetch("http://localhost:5000/movies", {
+    fetch("https://assignment-10-server-side-omega.vercel.app/movies", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

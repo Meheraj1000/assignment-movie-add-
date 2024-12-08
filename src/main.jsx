@@ -22,13 +22,13 @@ const router = createBrowserRouter([
   {
     path: "/",
     element:<Home></Home>,
-    loader:()=>fetch('http://localhost:5000/movies'),
+    loader:()=>fetch('https://assignment-10-server-side-omega.vercel.app/movies'),
     errorElement:<Error></Error>
   },
   {
     path: "/allMovie",
     element:<AllMovie></AllMovie>,
-    loader:()=>fetch('http://localhost:5000/movies'),
+    loader:()=>fetch('https://assignment-10-server-side-omega.vercel.app/movies'),
     errorElement:<Error></Error>
   },
   {
@@ -39,7 +39,7 @@ const router = createBrowserRouter([
   {
     path: "/movies/:id",
     element:<MovieDetails></MovieDetails>,
-    loader:({params})=>fetch(`http://localhost:5000/movies/${params.id}`),
+    loader:({params})=>fetch(`https://assignment-10-server-side-omega.vercel.app/movies/${params.id}`),
     errorElement:<Error></Error>
   },
   {

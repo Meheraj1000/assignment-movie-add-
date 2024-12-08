@@ -11,7 +11,7 @@ const FavoritesMovie = () => {
 
     useEffect(() => {
         if (user) {
-            fetch(`http://localhost:5000/favorites/${user.email}`)
+            fetch(`https://assignment-10-server-side-omega.vercel.app/favorites/${user.email}`)
                 .then((response) => response.json())
                 .then((data) => {
                     setFavorites(data);
@@ -34,7 +34,7 @@ const FavoritesMovie = () => {
             cancelButtonText: 'Cancel',
         }).then((result) => {
             if (result.isConfirmed) {
-                fetch(`http://localhost:5000/favorites/${id}`, { method: 'DELETE' })
+                fetch(`https://assignment-10-server-side-omega.vercel.app/favorites/${id}`, { method: 'DELETE' })
                     .then((response) => response.json())
                     .then(() => {
                         Swal.fire('Deleted!', 'The movie has been removed from your favorites.', 'success');
@@ -58,7 +58,7 @@ const FavoritesMovie = () => {
         <Header></Header>
     
         <h1 className='font-semibold text-3xl p-3'>FAVORITES MOVIES</h1>
-        <div className="grid grid-cols-3 gap-4 p-8">
+        <div className="grid md:grid-cols-3 gap-4 p-8">
             
             {favorites.map((movie) => (
                 <div key={movie._id} className="border p-4 rounded-lg shadow-lg">

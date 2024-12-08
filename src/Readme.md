@@ -24,5 +24,5 @@ Search movies by title for efficient navigation.
 4. Authentication: Firebase with Google OAuth.
 5. Deployment: Client on Netlify/Firebase Hosting, Server on Vercel.
 
-## Live Project URL: 
+## Live Project URL: https://assignment-10-client-side-delta.vercel.app/
 

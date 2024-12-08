@@ -12,7 +12,7 @@ const MovieDetails = () => {
 
 
     useEffect(() => {
-        fetch(`http://localhost:5000/movies/${id}`)
+        fetch(`https://assignment-10-server-side-omega.vercel.app/movies/${id}`)
             .then((response) => response.json())
             .then((data) => {
                 setMovie(data)
@@ -36,7 +36,7 @@ const MovieDetails = () => {
             cancelButtonText: 'Cancel',
         }).then((result) => {
             if (result.isConfirmed) {
-                fetch(`http://localhost:5000/movies/${id}`, {
+                fetch(`https://assignment-10-server-side-omega.vercel.app/movies/${id}`, {
                     method: 'DELETE',
                 })
                     .then((response) => response.json())
@@ -73,7 +73,7 @@ const MovieDetails = () => {
             rating: movie.rating,
         };
     
-        fetch('http://localhost:5000/favorites', {
+        fetch('https://assignment-10-server-side-omega.vercel.app/favorites', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(favoriteMovie),
