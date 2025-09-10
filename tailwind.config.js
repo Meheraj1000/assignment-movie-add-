@@ -6,10 +6,12 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: 'class', // ← enable dark mode
   theme: {
     extend: {},
   },
-  plugins: [
-    daisyui, 
-  ],
+  plugins: [daisyui],
+  daisyui: {
+    themes: ["light", "dark"], // ← optional: daisyUI light/dark themes
+  },
 };

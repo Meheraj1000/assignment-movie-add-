@@ -1,55 +1,116 @@
-
-import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut } from "firebase/auth";
-import { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
+import { 
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  GoogleAuthProvider,
+  onAuthStateChanged
+} from "firebase/auth";
 import { auth } from "./firebase.init";
 
-export const authContex=createContext()
-export const useAuth = () => useContext(authContex);
-const AuthProvider = ({routes}) => {
-    const [user, steUser] = useState(null)
-    const [loading, setLoding] = useState(true)
-    const googleProvider= new GoogleAuthProvider
-    const handelRegister =(email,password)=>{
-        setLoding(true);
-       return createUserWithEmailAndPassword(auth,email,password)
-    }
-    const handelLogin =(email,password)=>{
-        setLoding(true);
-       return signInWithEmailAndPassword(auth,email,password)
-    }
-    const handeLogout =()=>{
-        setLoding(true);
-        return signOut(auth);
-    }
-    const handelGoogleLogin =()=>{
-        setLoding(true);
-       return signInWithPopup(auth,googleProvider)
-    }
-    useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-          steUser(currentUser);
-          setLoding(false);
-        });
+const AuthContext = createContext();
+export const useAuth = () => useContext(AuthContext);
+
+const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const googleProvider = new GoogleAuthProvider();
+
+  // Mock username database for demonstration
+  const existingUsernames = ["admin", "john", "alice"];
+
+  // Check if username is available
+  const checkUsername = async (username) => {
+    // Replace this with real backend check
+    await new Promise(res => setTimeout(res, 300)); // simulate API delay
+    return !existingUsernames.includes(username.toLowerCase());
+  };
+
+  // Register user
+  const handleRegister = async (email, password, role = "user", subscription = "free", options = {}) => {
+    setLoading(true);
+    const res = await createUserWithEmailAndPassword(auth, email, password);
     
-        return () => unsubscribe();
-      }, []);
+    const newUser = {
+      ...res.user,
+      role,
+      subscription,
+      username: options.username || "",
+      profilePicUrl: options.profilePicFile ? URL.createObjectURL(options.profilePicFile) : ""
+    };
 
-    const authinfo={
-        user,
-        steUser,
-        loading,
-        setLoding,
-        handelRegister,
-        handelLogin,
-        handelGoogleLogin,
-        handeLogout
+    setUser(newUser);
+    localStorage.setItem("role", role);
+    localStorage.setItem("subscription", subscription);
+    setLoading(false);
+    return res;
+  };
 
+  // Email/password login
+  const handleLogin = async (email, password) => {
+    setLoading(true);
+    const res = await signInWithEmailAndPassword(auth, email, password);
+    const role = localStorage.getItem("role") || "user";
+    const subscription = localStorage.getItem("subscription") || "free";
+    setUser({ ...res.user, role, subscription });
+    setLoading(false);
+    return res;
+  };
+
+  // Google login
+  const handleGoogleLogin = async (role = "user", subscription = "free") => {
+    setLoading(true);
+    try {
+      const result = await signInWithPopup(auth, googleProvider);
+      const loggedInUser = { ...result.user, role, subscription };
+      setUser(loggedInUser);
+      localStorage.setItem("role", role);
+      localStorage.setItem("subscription", subscription);
+      setLoading(false);
+      return loggedInUser;
+    } catch (error) {
+      setLoading(false);
+      throw error;
     }
-    return (
-        <div>
-            <authContex.Provider value={authinfo} >{routes}</authContex.Provider>
-        </div>
-    );
+  };
+
+  // Logout
+  const handleLogout = async () => {
+    setLoading(true);
+    await signOut(auth);
+    setUser(null);
+    setLoading(false);
+  };
+
+  // Persist user
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, currentUser => {
+      if (currentUser) {
+        const role = localStorage.getItem("role") || "user";
+        const subscription = localStorage.getItem("subscription") || "free";
+        setUser({ ...currentUser, role, subscription });
+      } else {
+        setUser(null);
+      }
+      setLoading(false);
+    });
+    return unsubscribe;
+  }, []);
+
+  return (
+    <AuthContext.Provider value={{
+      user,
+      loading,
+      handleRegister,
+      handleLogin,
+      handleGoogleLogin,
+      handleLogout,
+      checkUsername
+    }}>
+      {children}
+    </AuthContext.Provider>
+  );
 };
 
 export default AuthProvider;
